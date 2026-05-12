@@ -1,0 +1,22 @@
+<ul>
+  @for (movie of movieService.filteredMovies(); track movie.id) {
+
+    <li class="movie-card">
+      <img [src]="movie.imageUrl || 'https://via.placeholder.com/60x90'" />
+
+      <div class="movie-info">
+        <h3>{{ movie.title }}</h3>
+        <p>{{ movie.description || 'No description available' }}</p>
+      </div>
+
+      <app-rating
+        [rating]="movie.rating"
+        (ratingChange)="onRatingChange(movie, $event)">
+      </app-rating>
+
+      <button (click)="delete(movie.id!)">Delete</button>
+    </li>
+
+  }
+</ul>
+  

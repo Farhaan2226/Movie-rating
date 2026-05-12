@@ -1,0 +1,10 @@
+<app-header />
+
+<input placeholder="Search..." (input)="movieService.search.set($any($event.target).value)"/>
+<select (change)="movieService.sort.set($any($event.target).value)">
+   <option value="title">Sort by Title</option>
+   <option value="rating">Sort by Rating</option>
+</select>
+
+<app-movie-form />
+<app-movie-list />
